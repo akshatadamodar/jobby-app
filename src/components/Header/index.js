@@ -3,12 +3,13 @@ import Cookies from 'js-cookie'
 
 const Header = props => {
   const onClickLogout = () => {
+    const {history} = props
     Cookies.remove('jwt_token')
-    props.history.replace('/login')
+    history.replace('/login')
   }
 
   return (
-    <nav>
+    <nav className="header-container">
       <Link to="/">
         <img
           src="https://assets.ccbp.in/frontend/react-js/logo-img.png"
@@ -20,15 +21,17 @@ const Header = props => {
         <li>
           <Link to="/">Home</Link>
         </li>
-
         <li>
           <Link to="/jobs">Jobs</Link>
         </li>
+        <li>
+            <button type="button" onClick={onClickLogout}>
+               Logout
+            </button>
+        </li>
       </ul>
 
-      <button type="button" onClick={onClickLogout}>
-        Logout
-      </button>
+      
     </nav>
   )
 }
